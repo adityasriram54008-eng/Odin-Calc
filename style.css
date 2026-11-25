@@ -19,10 +19,11 @@ body {
     height: 100px;
 }
 
-.columns {
+.rows {
     display:flex;
     flex:1;
 }
+
 
 .sqr {
     display:flex;
