@@ -1,6 +1,7 @@
 container = document.querySelector("#container")
 output = document.querySelector("#output")
 
+let operations = ["+","-","x","/"]
 
 for(let i = 0; i < 4; i++) {
     let rows = document.createElement("div")
@@ -16,4 +17,28 @@ for(let i = 0; i < 4; i++) {
 
         rows.appendChild(col)
     }
+}
+
+let counter = 0;
+for(let i = 0; i< 3; i++) {
+    for(let j = 0; j<3; j++)
+    {
+        counter++
+        let box = document.getElementById(`sqr_${i+1}_${j+1}`)
+        box.textContent = counter
+    }
+}
+
+let box_0 = document.getElementById(`sqr_${4}_${1}`)
+box_0.textContent = "="
+
+let box_1 = document.getElementById(`sqr_${4}_${3}`)
+box_1.textContent = "AC"
+
+let box_2 = document.getElementById(`sqr_${4}_${2}`)
+box_2.textContent = 0
+
+for(let i = 0; i< 4; i++) {
+    let box = document.getElementById(`sqr_${i+1}_${4}`)
+    box.textContent = operations[i]
 }
