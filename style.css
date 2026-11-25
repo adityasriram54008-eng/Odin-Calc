@@ -1,0 +1,31 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    border: 2px solid black;
+    height: 500px;
+    width: 400px;
+    justify-content: flex-start;
+}
+
+#output {
+    border: 2px solid red;
+    height: 100px;
+}
+
+.columns {
+    display:flex;
+    flex:1;
+}
+
+.sqr {
+    display:flex;
+    flex:1;
+    border: 2px solid black;
+}
