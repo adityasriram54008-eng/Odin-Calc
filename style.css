@@ -15,8 +15,13 @@ body {
 }
 
 #output {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    font-size: 25px;
     border: 2px solid red;
     height: 100px;
+    
 }
 
 .rows {

@@ -42,3 +42,37 @@ for(let i = 0; i< 4; i++) {
     let box = document.getElementById(`sqr_${i+1}_${4}`)
     box.textContent = operations[i]
 }
+
+const boxes = document.querySelectorAll(".sqr")
+
+let clicked =""
+
+boxes.forEach(box => {
+
+    box.addEventListener("click", function() {
+        if(box.textContent === "AC") {
+            clearOutput()
+        }
+        else if(box.textContent === "=") {
+            clicked = performOperations(clicked)
+        }
+        else {
+            clicked = clicked + box.textContent
+            output.textContent = clicked
+        }
+    })
+
+})
+
+function clearOutput() {
+    output.textContent = ""
+    clicked = ""
+}
+
+function performOperations(clicked) {
+    let elements = clicked.match(/\d+|[+\-x/*]/g);
+    console.log(elements);
+    output.textContent = ""
+    clicked = ""
+    return clicked
+}
