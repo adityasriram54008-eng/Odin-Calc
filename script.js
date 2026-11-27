@@ -54,7 +54,12 @@ boxes.forEach(box => {
             clearOutput()
         }
         else if(box.textContent === "=") {
-            clicked = performOperations(clicked)
+            if(checkValid(clicked) === true)
+                clicked = performOperations(clicked)
+            else {
+                output.textContent = "Invalid"
+                clicked = ""
+            }
         }
         else {
             clicked = clicked + box.textContent
@@ -69,11 +74,27 @@ function clearOutput() {
     clicked = ""
 }
 
+function checkValid(clicked) {
+    let elements = clicked.match(/\d+|[+\-x/*]/g)
+    if(elements === null) {
+        return false
+    }
+    let fl = elements[0]
+    let ll = elements[elements.length-1]
+    if(fl != "+" && ll != "+" && fl != "-" && ll != "-" && fl != "x" && ll != "x" && fl != "/" && ll != "/" ) {
+        return true
+    }
+    else {
+        return false
+    }
+}
+
 function performOperations(clicked) {
     let elements = clicked.match(/\d+|[+\-x/*]/g)
     console.log(elements)
 
     for (let i = 0; i < elements.length; i++) {
+
         if (elements[i] === "+") {
             let ans = Number(elements[i-1]) + Number(elements[i+1]);
             elements.splice(i-1, 3, ans);
@@ -94,8 +115,9 @@ function performOperations(clicked) {
             elements.splice(i-1, 3, ans);
             i = -1;
         }
+
     }
-    
+
     console.log(elements)
     output.textContent = elements
     clicked = ""
