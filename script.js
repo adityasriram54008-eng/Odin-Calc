@@ -82,6 +82,11 @@ function checkValid(clicked) {
     let fl = elements[0]
     let ll = elements[elements.length-1]
     if(fl != "+" && ll != "+" && fl != "-" && ll != "-" && fl != "x" && ll != "x" && fl != "/" && ll != "/" ) {
+        for(let i = 1; i < elements.length-2; i++) {
+            if(elements[i] === elements[i+1]) {
+                return false
+            }
+        }
         return true
     }
     else {
