@@ -94,28 +94,34 @@ function performOperations(clicked) {
     console.log(elements)
 
     for (let i = 0; i < elements.length; i++) {
+        if (elements[i] === "/") {
+            let ans = Number(elements[i-1]) / Number(elements[i+1]);
+            elements.splice(i-1, 3, ans);
+            i = -1;
+        }
+    }
+    for (let i = 0; i < elements.length; i++) {
+        if (elements[i] === "x") {
+            let ans = Number(elements[i-1]) * Number(elements[i+1]);
+            elements.splice(i-1, 3, ans);
+            i = -1;
+        }
+    }
 
+    for (let i = 0; i < elements.length; i++) {
+        if (elements[i] === "-") {
+            let ans = Number(elements[i-1]) - Number(elements[i+1]);
+            elements.splice(i-1, 3, ans);
+            i = -1;
+        }
+    }
+
+    for (let i = 0; i < elements.length; i++) {
         if (elements[i] === "+") {
             let ans = Number(elements[i-1]) + Number(elements[i+1]);
             elements.splice(i-1, 3, ans);
             i = -1;
         }
-        else if (elements[i] === "x") {
-            let ans = Number(elements[i-1]) * Number(elements[i+1]);
-            elements.splice(i-1, 3, ans);
-            i = -1;
-        }
-        else if (elements[i] === "-") {
-            let ans = Number(elements[i-1]) - Number(elements[i+1]);
-            elements.splice(i-1, 3, ans);
-            i = -1;
-        }
-        else if (elements[i] === "/") {
-            let ans = Number(elements[i-1]) / Number(elements[i+1]);
-            elements.splice(i-1, 3, ans);
-            i = -1;
-        }
-
     }
 
     console.log(elements)
